@@ -292,6 +292,69 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
   #summary .kpi-sub-val {font-size: 13px}
 }
 
+
+/* Full-width material headings shared by every report tab. */
+.kpi-card, #summary .kpi-card {
+  padding: 0 20px 20px;
+  border-radius: 16px;
+}
+.kpi-head {
+  align-self: stretch;
+  margin: 0 -20px 20px;
+  padding: 20px;
+  min-height: 86px;
+  gap: 14px;
+  background: #f3f6f8;
+  border-bottom: 1px solid #dce4e8;
+}
+.kpi-title {
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(25px, 2.2vw, 34px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.kpi-icon {width: 44px; height: 44px; flex-basis: 44px; background: #fff; border: 1px solid #e2e8ed}
+.kpi-rate {font-size: 13px; margin-top: 0}
+.kpi-subs {gap: 10px}
+.kpi-sub {padding: 13px 10px; border-radius: 10px}
+.kpi-sub-lbl {font-size: 11px; line-height: 1.4; margin-bottom: 5px}
+.kpi-sub-val {font-size: clamp(18px, 1.8vw, 26px); line-height: 1.15}
+#detailContent .kpi-subs {margin-top: 0}
+@media screen and (max-width: 760px) {
+  .kpi-card, #summary .kpi-card {padding: 0 16px 16px}
+  .kpi-head {margin: 0 -16px 16px; padding: 18px 16px; min-height: 78px}
+  .kpi-title {font-size: 28px}
+}
+@media screen and (max-width: 380px) {
+  #detailContent .kpi-subs {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  #detailContent .kpi-sub:last-child {grid-column: 1 / -1}
+}
+@media print {
+  .kpi-card, #summary .kpi-card {padding: 0 8px 8px}
+  .kpi-head {margin: 0 -8px 10px; padding: 10px 8px; min-height: 54px; gap: 8px}
+  .kpi-title {font-size: 20px}
+  .kpi-icon {width: 30px; height: 30px; flex-basis: 30px}
+  .kpi-sub-val {font-size: 13px}
+}
+
+
+/* Center each material name across the complete card header. */
+.kpi-head {position: relative; justify-content: center}
+.kpi-title {flex: 0 1 100%; text-align: center; padding-inline: 48px}
+.kpi-icon {position: absolute; left: 16px; top: 50%; transform: translateY(-50%)}
+@media screen and (max-width: 760px) {
+  .kpi-icon {left: 12px; width: 34px; height: 34px; flex-basis: 34px}
+  .kpi-title {padding-inline: 36px; font-size: clamp(23px, 6vw, 28px)}
+}
+@media print {
+  .kpi-icon {left: 8px}
+  .kpi-title {padding-inline: 32px}
+}
+
 </style>
 </head>
 <body>
@@ -522,7 +585,7 @@ function kpiCardsHtml(totals, mode) {
     return '<article class="kpi-card" style="--accent:' + material.accent + '">' +
       '<div class="kpi-head"><span class="kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
         '<path d="' + material.icon + '"/></svg></span><h3 class="kpi-title">' + material.name + '</h3></div>' +
-      '<div class="kpi-rate"><span>' + rateLabel + '</span><strong>' + rateValue + '</strong></div>' +
+      (mode === 'detail' ? '' : '<div class="kpi-rate"><span>' + rateLabel + '</span><strong>' + rateValue + '</strong></div>') +
       progress + '<dl class="kpi-subs' + (mode === 'monthly' ? ' four' : '') + '">' + metrics + '</dl>' +
     '</article>';
   }).join('') + '</div>';
